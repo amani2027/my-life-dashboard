@@ -1,116 +1,406 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Life by Amani</title>
 <style>
-* { box-sizing: border-box; }
+:root {
+  --pink:#d77fa3;
+  --pink-dark:#b95f86;
+  --light:#fff5f8;
+  --soft:#fbe5ed;
+  --text:#634653;
+  --muted:#a88797;
+  --white:#ffffff;
+}
+* {box-sizing:border-box}
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #fff7fa;
-  color: #593d4b;
+  margin:0;
+  font-family:Tahoma,Arial,sans-serif;
+  background:var(--light);
+  color:var(--text);
 }
-header {
-  background: white;
-  padding: 25px 7%;
-  border-bottom: 1px solid #f4dce7;
+button,input,textarea {font:inherit}
+button {cursor:pointer}
+.layout {display:flex;min-height:100vh}
+.sidebar {
+  width:245px;
+  background:white;
+  padding:28px 18px;
+  border-left:1px solid #f3dce6;
+  position:fixed;
+  top:0;bottom:0;right:0;
+  overflow-y:auto;
 }
-header h1 { color: #c66e94; margin: 0; }
-header p { color: #a17b8c; }
-main { max-width: 950px; margin: 35px auto; padding: 0 18px; }
+.logo {font-size:23px;color:var(--pink-dark);font-weight:bold;margin:5px 8px}
+.logo small {display:block;font-size:12px;color:var(--muted);margin-top:8px;font-weight:normal}
+.nav {margin-top:35px;display:grid;gap:9px}
+.nav button {
+  border:0;background:transparent;color:var(--text);
+  padding:14px;border-radius:12px;text-align:right;
+  font-size:14px;
+}
+.nav button.active,.nav button:hover {
+  background:var(--soft);color:var(--pink-dark);
+}
+.main {margin-right:245px;width:calc(100% - 245px);padding:30px 5%}
+.top {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}
+.top h1 {font-size:24px;margin:0 0 8px}
+.muted {color:var(--muted);font-size:13px}
+.date {background:white;padding:12px 16px;border-radius:12px;color:var(--pink-dark);font-size:13px}
+.page {display:none}
+.page.active {display:block}
 .card {
-  background: white;
-  border-radius: 18px;
-  padding: 24px;
-  margin-bottom: 20px;
-  box-shadow: 0 4px 18px #eacbd633;
+ background:white;border:1px solid #f6e5ec;
+ border-radius:18px;padding:22px;margin-bottom:18px;
+ box-shadow:0 5px 20px #eacbd626;
 }
-h2 { color: #bd7091; }
-.progress {
-  background: #f6e5ec;
-  height: 12px;
-  border-radius: 20px;
-  overflow: hidden;
+.welcome {
+ background:linear-gradient(120deg,#f8dce7,#fff1f6);
+ padding:28px;border-radius:20px;margin-bottom:20px;
 }
-#bar {
-  background: #d77fa3;
-  height: 100%;
-  width: 0%;
-  transition: .3s;
-}
-#percent { font-size: 35px; color: #c66e94; }
+.welcome h2 {font-size:23px;margin:0 0 10px;color:#9f5575}
+.welcome p {margin:0;color:#936c7e;line-height:1.8}
+.stats {display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.stat {background:white;padding:19px;border-radius:16px;border:1px solid #f5e1e9}
+.stat span {display:block;color:var(--muted);font-size:13px;margin-bottom:12px}
+.stat strong {font-size:27px;color:var(--pink-dark)}
+h2 {font-size:19px;color:var(--pink-dark);margin:0 0 18px}
+h3 {font-size:15px;margin:0 0 10px}
+.progress {height:11px;background:#f7e5ed;border-radius:20px;overflow:hidden}
+.bar {height:100%;width:0;background:var(--pink);transition:.3s}
 .task {
-  display: flex;
-  gap: 12px;
-  padding: 13px 0;
-  border-bottom: 1px solid #f8eaf0;
+ display:flex;align-items:center;gap:12px;padding:14px 5px;
+ border-bottom:1px solid #f7eaf0;font-size:14px;
 }
-input { accent-color: #cb7197; }
-footer { text-align: center; padding: 25px; color: #b48b9e; }
+.task:last-child {border:0}
+.task input {accent-color:var(--pink);width:17px;height:17px}
+.task.done span {text-decoration:line-through;color:#b9a4ae}
+.form-row {display:flex;gap:9px;margin:12px 0 18px}
+input[type=text],textarea {
+ width:100%;padding:13px;border:1px solid #efd8e2;
+ border-radius:11px;background:#fffafd;color:var(--text);
+ outline:none;
+}
+input:focus,textarea:focus {border-color:var(--pink)}
+.btn {
+ background:var(--pink);color:white;border:0;
+ border-radius:11px;padding:12px 18px;
+}
+.btn:hover {background:var(--pink-dark)}
+.btn.secondary {background:var(--soft);color:var(--pink-dark)}
+.btn.delete {background:#fff0f1;color:#b85d70;padding:8px 12px}
+.item {
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;padding:14px;border:1px solid #f4e5eb;
+ border-radius:12px;margin:10px 0;background:#fffafd;
+}
+.item span {overflow-wrap:anywhere}
+.empty {color:var(--muted);font-size:13px;padding:15px 0}
+.reminder {text-align:center;line-height:2;color:#a16b85}
+footer {text-align:center;padding:25px;color:var(--muted);font-size:12px}
+.mobile-title {display:none}
+@media(max-width:750px) {
+ .sidebar {
+  position:fixed;top:auto;bottom:0;right:0;left:0;
+  width:100%;height:auto;padding:8px 5px;
+  border-left:0;border-top:1px solid #f3dce6;
+  z-index:5;overflow:visible;
+ }
+ .logo,.sidebar small {display:none}
+ .nav {margin:0;display:flex;justify-content:space-around;gap:2px}
+ .nav button {font-size:11px;padding:10px 5px;text-align:center;flex:1}
+ .main {margin:0;width:100%;padding:22px 15px 100px}
+ .top {align-items:flex-start}
+ .top h1 {font-size:19px}
+ .date {font-size:10px;padding:10px}
+ .stats {grid-template-columns:repeat(2,1fr)}
+ .welcome {padding:20px}
+}
 </style>
 </head>
 <body>
 
-<header>
-  <h1>My Life ♡</h1>
-  <p>My personal productivity space</p>
+<div class="layout">
+<aside class="sidebar">
+  <div class="logo">
+    My Life ♡
+    <small>مساحتي الخاصة · Amani</small>
+  </div>
+  <nav class="nav">
+    <button class="active" data-page="home">⌂ الرئيسية</button>
+    <button data-page="habits">♡ عاداتي</button>
+    <button data-page="goals">✧ أهدافي</button>
+    <button data-page="learning">▤ التعلم</button>
+    <button data-page="projects">◇ مشاريعي</button>
+  </nav>
+</aside>
+
+<main class="main">
+<header class="top">
+  <div>
+    <h1>مساحة أماني الخاصة 🌸</h1>
+    <div class="muted">كل يوم فرصة جديدة للاقتراب من أحلامك</div>
+  </div>
+  <div class="date" id="today"></div>
 </header>
 
-<main>
-  <section class="card">
-    <h2>Welcome, Amani 🌸</h2>
-    <p>Small steps every day lead to big dreams.</p>
-    <p id="today"></p>
-  </section>
+<!-- HOME -->
+<section class="page active" id="home">
+  <div class="welcome">
+    <h2>مرحباً أماني ♡</h2>
+    <p>أهلاً بك في مساحتك الخاصة. رتّبي يومك، تابعي أهدافك، واحتفلي بكل خطوة صغيرة.</p>
+  </div>
 
-  <section class="card">
-    <h2>My Daily Progress</h2>
-    <div id="percent">0%</div>
-    <div class="progress"><div id="bar"></div></div>
-    <p id="count">0 of 6 tasks completed</p>
-  </section>
+  <div class="stats">
+    <div class="stat"><span>إنجاز اليوم</span><strong id="homePercent">0%</strong></div>
+    <div class="stat"><span>المهام المكتملة</span><strong id="homeDone">0</strong></div>
+    <div class="stat"><span>أهدافي</span><strong id="homeGoals">0</strong></div>
+  </div>
 
-  <section class="card">
-    <h2>My Daily Tasks ♡</h2>
-    <div id="tasks">
-      <label class="task"><input type="checkbox"> Prayer and Quran</label>
-      <label class="task"><input type="checkbox"> English learning</label>
-      <label class="task"><input type="checkbox"> Reading</label>
-      <label class="task"><input type="checkbox"> Personal development</label>
-      <label class="task"><input type="checkbox"> Work on my projects</label>
-      <label class="task"><input type="checkbox"> Self-care</label>
-    </div>
-  </section>
+  <div class="card">
+    <h2>تقدمك اليومي ♡</h2>
+    <div class="progress"><div class="bar" id="homeBar"></div></div>
+    <p class="muted" id="homeCount">أنجزتِ 0 من 8 مهام</p>
+  </div>
 
-  <section class="card">
-    <h2>A little reminder ♡</h2>
-    <p>Be patient with yourself. Progress takes time.</p>
-  </section>
+  <div class="card">
+    <h2>أولويات اليوم</h2>
+    <div id="homeTasks"></div>
+  </div>
+
+  <div class="card reminder">
+    <h3>رسالة اليوم 🌷</h3>
+    أنتِ لا تحتاجين إلى يوم مثالي، بل إلى خطوات صغيرة ومستمرة.
+  </div>
+</section>
+
+<!-- HABITS -->
+<section class="page" id="habits">
+  <div class="card">
+    <h2>عاداتي اليومية ♡</h2>
+    <p class="muted">علّمي على العادات التي أنجزتها اليوم.</p>
+    <div class="progress"><div class="bar" id="habitBar"></div></div>
+    <p class="muted" id="habitCount"></p>
+    <div id="habitList"></div>
+  </div>
+</section>
+
+<!-- GOALS -->
+<section class="page" id="goals">
+  <div class="card">
+    <h2>أهدافي وطموحاتي ✧</h2>
+    <p class="muted">اكتبي أهدافك واحتفظي بها هنا.</p>
+    <form class="form-row" id="goalForm">
+      <input type="text" id="goalInput" placeholder="اكتبي هدفاً جديداً..." required>
+      <button class="btn">إضافة</button>
+    </form>
+    <div id="goalList"></div>
+  </div>
+</section>
+
+<!-- LEARNING -->
+<section class="page" id="learning">
+  <div class="card">
+    <h2>رحلتي في التعلم والقراءة 📚</h2>
+    <p class="muted">تابعي رحلتك في تعلم الإنجليزية والقراءة.</p>
+    <form class="form-row" id="learnForm">
+      <input type="text" id="learnInput" placeholder="كتاب أو درس أو مهارة..." required>
+      <button class="btn">إضافة</button>
+    </form>
+    <div id="learnList"></div>
+  </div>
+  <div class="card">
+    <h2>خطواتي في الإنجليزية</h2>
+    <p class="muted">سجّلي الدروس والمواضيع التي تتعلمينها.</p>
+    <div class="reminder">Little by little, you will get there ♡</div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="page" id="projects">
+  <div class="card">
+    <h2>مشاريعي وأحلامي المهنية 💼</h2>
+    <p class="muted">احتفظي بأفكارك وخططك في مكان واحد.</p>
+    <form class="form-row" id="projectForm">
+      <input type="text" id="projectInput" placeholder="اسم المشروع أو الفكرة..." required>
+      <button class="btn">إضافة</button>
+    </form>
+    <div id="projectList"></div>
+  </div>
+</section>
+
+<footer>صُنع بكل حب ♡ My Life by Amani</footer>
 </main>
-
-<footer>Made with love · My Life by Amani</footer>
+</div>
 
 <script>
-document.getElementById("today").textContent =
-  new Date().toLocaleDateString("en-US", {
-    weekday: "long", year: "numeric",
-    month: "long", day: "numeric"
-  });
+const KEY = "amaniLifeDashboardV1";
 
-const checks = document.querySelectorAll("#tasks input");
+const defaultHabits = [
+ "الصلاة والمحافظة على أوقاتها",
+ "القرآن الكريم والأذكار والاستغفار",
+ "تعلم الإنجليزية",
+ "قراءة كتاب",
+ "تطوير نفسي",
+ "العمل على مشاريعي",
+ "العناية بنفسي",
+ "الاستيقاظ وتنظيم يومي"
+];
 
-function updateProgress() {
-  const done = [...checks].filter(c => c.checked).length;
-  const percent = Math.round(done / checks.length * 100);
-  document.getElementById("percent").textContent = percent + "%";
-  document.getElementById("bar").style.width = percent + "%";
-  document.getElementById("count").textContent =
-    done + " of " + checks.length + " tasks completed";
+let data = {};
+try {
+ data = JSON.parse(localStorage.getItem(KEY)) || {};
+} catch(e) {
+ data = {};
 }
-checks.forEach(c => c.addEventListener("change", updateProgress));
-</script>
 
+if (!data.goals) data.goals = [];
+if (!data.learning) data.learning = [];
+if (!data.projects) data.projects = [];
+if (!data.daily) data.daily = {};
+
+function save() {
+ localStorage.setItem(KEY, JSON.stringify(data));
+}
+
+function getDaily() {
+ const day = new Date().toLocaleDateString("en-CA");
+ if (!data.daily[day]) {
+  data.daily[day] = {};
+  defaultHabits.forEach((_,i) => data.daily[day][i] = false);
+  save();
+ }
+ return data.daily[day];
+}
+
+function todayStats() {
+ const d = getDaily();
+ const done = defaultHabits.filter((_,i)=>d[i]).length;
+ return {done,total:defaultHabits.length,
+ percent:Math.round(done/defaultHabits.length*100)};
+}
+
+function makeTask(text, checked, callback) {
+ const label = document.createElement("label");
+ label.className = "task" + (checked ? " done" : "");
+ const box = document.createElement("input");
+ box.type = "checkbox";
+ box.checked = checked;
+ const span = document.createElement("span");
+ span.textContent = text;
+ box.addEventListener("change",()=>{
+  label.classList.toggle("done",box.checked);
+  callback(box.checked);
+ });
+ label.append(box,span);
+ return label;
+}
+
+function renderHabits() {
+ const daily = getDaily();
+ const list = document.getElementById("habitList");
+ list.replaceChildren();
+ defaultHabits.forEach((habit,i)=>{
+  list.appendChild(makeTask(habit,!!daily[i],value=>{
+   daily[i]=value;save();renderAll();
+  }));
+ });
+ const s=todayStats();
+ document.getElementById("habitBar").style.width=s.percent+"%";
+ document.getElementById("habitCount").textContent=
+  "أنجزتِ "+s.done+" من "+s.total+" عادات";
+}
+
+function renderHome() {
+ const s=todayStats();
+ document.getElementById("homePercent").textContent=s.percent+"%";
+ document.getElementById("homeDone").textContent=s.done;
+ document.getElementById("homeGoals").textContent=data.goals.length;
+ document.getElementById("homeBar").style.width=s.percent+"%";
+ document.getElementById("homeCount").textContent=
+  "أنجزتِ "+s.done+" من "+s.total+" مهام";
+ const list=document.getElementById("homeTasks");
+ list.replaceChildren();
+ defaultHabits.forEach((habit,i)=>{
+  const row=document.createElement("div");
+  row.appendChild(makeTask(habit,!!getDaily()[i],value=>{
+   getDaily()[i]=value;save();renderAll();
+  }));
+  list.appendChild(row);
+ });
+}
+
+function renderItems(containerId,items,type) {
+ const list=document.getElementById(containerId);
+ list.replaceChildren();
+ if(!items.length) {
+  const empty=document.createElement("p");
+  empty.className="empty";
+  empty.textContent="لا توجد عناصر بعد. أضيفي أول عنصر لكِ ♡";
+  list.appendChild(empty);
+  return;
+ }
+ items.forEach((item,index)=>{
+  const row=document.createElement("div");
+  row.className="item";
+  const span=document.createElement("span");
+  span.textContent=item;
+  const del=document.createElement("button");
+  del.className="btn delete";
+  del.type="button";
+  del.textContent="حذف";
+  del.addEventListener("click",()=>{
+   data[type].splice(index,1);
+   save();renderAll();
+  });
+  row.append(span,del);
+  list.appendChild(row);
+ });
+}
+
+function addFromForm(formId,inputId,type) {
+ document.getElementById(formId).addEventListener("submit",event=>{
+  event.preventDefault();
+  const input=document.getElementById(inputId);
+  const value=input.value.trim();
+  if(!value)return;
+  data[type].push(value);
+  save();
+  input.value="";
+  renderAll();
+ });
+}
+
+addFromForm("goalForm","goalInput","goals");
+addFromForm("learnForm","learnInput","learning");
+addFromForm("projectForm","projectInput","projects");
+
+function renderAll() {
+ renderHome();
+ renderHabits();
+ renderItems("goalList",data.goals,"goals");
+ renderItems("learnList",data.learning,"learning");
+ renderItems("projectList",data.projects,"projects");
+}
+
+document.querySelectorAll(".nav button").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  button.classList.add("active");
+  document.getElementById(button.dataset.page).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+ });
+});
+
+document.getElementById("today").textContent=
+ new Date().toLocaleDateString("ar-DZ",{
+  weekday:"long",year:"numeric",month:"long",day:"numeric"
+ });
+
+renderAll();
+</script>
 </body>
 </html>
