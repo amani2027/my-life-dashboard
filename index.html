@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Life by Amani</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fff7fa;
+  color: #593d4b;
+}
+header {
+  background: white;
+  padding: 25px 7%;
+  border-bottom: 1px solid #f4dce7;
+}
+header h1 { color: #c66e94; margin: 0; }
+header p { color: #a17b8c; }
+main { max-width: 950px; margin: 35px auto; padding: 0 18px; }
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 18px #eacbd633;
+}
+h2 { color: #bd7091; }
+.progress {
+  background: #f6e5ec;
+  height: 12px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+#bar {
+  background: #d77fa3;
+  height: 100%;
+  width: 0%;
+  transition: .3s;
+}
+#percent { font-size: 35px; color: #c66e94; }
+.task {
+  display: flex;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #f8eaf0;
+}
+input { accent-color: #cb7197; }
+footer { text-align: center; padding: 25px; color: #b48b9e; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>My Life ♡</h1>
+  <p>My personal productivity space</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Welcome, Amani 🌸</h2>
+    <p>Small steps every day lead to big dreams.</p>
+    <p id="today"></p>
+  </section>
+
+  <section class="card">
+    <h2>My Daily Progress</h2>
+    <div id="percent">0%</div>
+    <div class="progress"><div id="bar"></div></div>
+    <p id="count">0 of 6 tasks completed</p>
+  </section>
+
+  <section class="card">
+    <h2>My Daily Tasks ♡</h2>
+    <div id="tasks">
+      <label class="task"><input type="checkbox"> Prayer and Quran</label>
+      <label class="task"><input type="checkbox"> English learning</label>
+      <label class="task"><input type="checkbox"> Reading</label>
+      <label class="task"><input type="checkbox"> Personal development</label>
+      <label class="task"><input type="checkbox"> Work on my projects</label>
+      <label class="task"><input type="checkbox"> Self-care</label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>A little reminder ♡</h2>
+    <p>Be patient with yourself. Progress takes time.</p>
+  </section>
+</main>
+
+<footer>Made with love · My Life by Amani</footer>
+
+<script>
+document.getElementById("today").textContent =
+  new Date().toLocaleDateString("en-US", {
+    weekday: "long", year: "numeric",
+    month: "long", day: "numeric"
+  });
+
+const checks = document.querySelectorAll("#tasks input");
+
+function updateProgress() {
+  const done = [...checks].filter(c => c.checked).length;
+  const percent = Math.round(done / checks.length * 100);
+  document.getElementById("percent").textContent = percent + "%";
+  document.getElementById("bar").style.width = percent + "%";
+  document.getElementById("count").textContent =
+    done + " of " + checks.length + " tasks completed";
+}
+checks.forEach(c => c.addEventListener("change", updateProgress));
+</script>
+
+</body>
+</html>
